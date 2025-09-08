@@ -4,8 +4,8 @@
 Este projeto é um **gerenciador de tarefas estilo Kanban**, desenvolvido em **Java**.  
 
 Ele permite criar, visualizar, atualizar e excluir tarefas, que ficam organizadas em três colunas:  
-- **To-Do** (a fazer)  
-- **Doing** (fazendo)  
+- **To-Do** (a fazer)
+- **Doing** (fazendo)
 - **Done** (feito)  
 
 ---
@@ -21,7 +21,7 @@ Ele permite criar, visualizar, atualizar e excluir tarefas, que ficam organizada
 ## Execusão do Projeto
 1. Abra o código no **IntelliJ** (ou qualquer outra IDE que compile **Java**).  
 2. Clique em **rodar**.  
-3. O "site" abrirá automaticamente.  
+3. O site abrirá automaticamente.  
 
 ---
 
