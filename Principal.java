@@ -19,7 +19,7 @@ public class App {
     // Quantidade máxima de tarefas permitida
     static final int MAX = 5000;
 
-    // Estruturas de dados para armazenar as tarefas
+    // Estruturas para armazenar as tarefas
     static String[] ids = new String[MAX];
     static String[] titulos = new String[MAX];
     static String[] descrs = new String[MAX];
@@ -61,12 +61,12 @@ public class App {
             String path = uri.getPath();
 
             try {
-                // LISTAR todas as tarefas
+                // Lista todas as tarefas
                 if ("GET".equals(method) && "/api/tasks".equals(path)) {
                     sendJson(ex, 200, listarJSON());
                     return;
                 }
-                // CRIAR uma nova tarefa
+                // Cria uma nova tarefa
                 if ("POST".equals(method) && "/api/tasks".equals(path)) {
                     String body = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
                     String titulo = jsonGet(body, "titulo");
@@ -81,7 +81,7 @@ public class App {
                     sendJson(ex, 200, toJsonTask(t));
                     return;
                 }
-                // ATUALIZAR status de uma tarefa
+                // Atualiza status de uma tarefa
                 if ("PATCH".equals(method) && path.startsWith("/api/tasks/") && path.endsWith("/status")) {
                     String id = path.substring("/api/tasks/".length(), path.length() - "/status".length());
                     String body = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
@@ -97,7 +97,7 @@ public class App {
                     sendJson(ex, 200, toJsonTask(mapOf(i)));
                     return;
                 }
-                // DELETAR uma tarefa existente
+                // Deleta uma tarefa existente
                 if ("DELETE".equals(method) && path.startsWith("/api/tasks/")) {
                     String id = path.substring("/api/tasks/".length());
                     int i = findIdxById(id);
@@ -424,4 +424,5 @@ listar();
     static int parseIntSafe(String s, int def){ try { return Integer.parseInt(s.trim()); } catch(Exception e){ return def; } }
 
     static long parseLongSafe(String s, long def){ try { return Long.parseLong(s.trim()); } catch(Exception e){ return def; } }
+
 }
